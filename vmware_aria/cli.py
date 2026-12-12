@@ -18,6 +18,7 @@ from rich.table import Table
 from vmware_policy import PolicyDenied, audited, cli_local, guarded
 
 from vmware_aria.notify.audit import AuditLogger
+from vmware_aria._cli_confirm import confirm_destructive as _confirm_destructive
 import sys
 # Registers this skill's environment resolver, so environment-scoped policy
 # rules apply to @guarded CLI writes exactly as they do to MCP tools.
@@ -597,27 +598,6 @@ def report_get(
         console.print(f"CSV: {data['csv_url']}")
 
 
-def _confirm_destructive(resource_type: str, resource_id: str, verb: str = "delete") -> bool:
-    """Two prompts before an irreversible operation.
-
-    The family's rule is that a CLI command whose MCP tool is annotated
-    ``destructiveHint=True`` asks twice. It was enforced by one repo's test
-    rather than a family gate, so this file asked once for `report delete` —
-    a command whose own tool description says "Irreversible". Same shape as
-    NSX-Security's helper, deliberately: a reader who has seen one should
-    recognise the other.
-    """
-    console.print(
-        f"[bold red]WARNING:[/] This will permanently {verb} {resource_type} "
-        f"'[bold]{resource_id}[/]'. This cannot be undone."
-    )
-    if not typer.confirm("Are you sure you want to proceed?", default=False):
-        return False
-    return typer.confirm(
-        f"Second confirmation: {verb.upper()} {resource_type} '{resource_id}'?", default=False
-    )
-
-
 @report_app.command("delete")
 @_friendly_errors
 @guarded("delete_report", risk_level="medium")
@@ -625,12 +605,11 @@ def report_delete(
     report_id: str,
     target: TargetOption = None,
     config: ConfigOption = None,
-    yes: Annotated[bool, typer.Option("--yes", "-y", help="Skip confirmation prompts")] = False,
 ) -> None:
     """Delete a generated report."""
     from vmware_aria.ops.reports import delete_report
 
-    if not yes and not _confirm_destructive("report", report_id):
+    if not _confirm_destructive("report", report_id):
         console.print("[yellow]Aborted.[/yellow]")
         raise typer.Exit(1)
 

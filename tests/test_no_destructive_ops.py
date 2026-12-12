@@ -10,8 +10,8 @@ actually lives:
    parameter returning a blast-radius preview until explicitly confirmed (MCP
    cannot prompt interactively). HLD §7, revised 2026-09-16; ``confirmed`` is
    a deprecated alias. The behaviour is pinned in tests/test_gated_writes.py.
-3. **CLI layer** — every destructive command prompts via ``typer.confirm``
-   (with a ``--yes`` escape hatch for automation).
+3. **CLI layer** — every destructive command prompts before it writes, and
+   no option skips the prompt; a non-TTY caller is refused (exit 2).
 
 History: this file originally asserted ``double_confirm`` inside ops/
 functions — a guard that by design lives in the CLI/MCP layers, so the test
@@ -68,6 +68,12 @@ CLI_CONFIRM_COMMANDS = [
     "alert_note_add",
 ]
 
+# Options that would skip a confirmation prompt. `init --force` is the one
+# exception: it overwrites the local config file after its own prompt and makes
+# no remote call, so it is not a way past a destructive-operation gate.
+SKIP_CONFIRMATION_OPTIONS = {"--yes", "-y", "--force"}
+ALLOWED_SKIP_OPTIONS = {("init", "--force")}
+
 
 def _find_function(paths: Path | list[Path], func_name: str) -> ast.FunctionDef | ast.AsyncFunctionDef:
     candidates = [paths] if isinstance(paths, Path) else paths
@@ -78,6 +84,26 @@ def _find_function(paths: Path | list[Path], func_name: str) -> ast.FunctionDef 
             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name == func_name:
                 return node
     raise AssertionError(f"{func_name} not found in {[str(p) for p in candidates]}")
+
+
+def _option_declarations(paths: Path | list[Path]) -> list[tuple[str, str, Path, int]]:
+    """Every string a Typer command declares as an option, with its function."""
+    candidates = [paths] if isinstance(paths, Path) else paths
+    found: list[tuple[str, str, Path, int]] = []
+    for path in candidates:
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        for func in ast.walk(tree):
+            if not isinstance(func, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                continue
+            for node in ast.walk(func):
+                if not isinstance(node, ast.Call):
+                    continue
+                if not (isinstance(node.func, ast.Attribute) and node.func.attr == "Option"):
+                    continue
+                for arg in node.args:
+                    if isinstance(arg, ast.Constant) and isinstance(arg.value, str):
+                        found.append((func.name, arg.value, path, arg.lineno))
+    return found
 
 
 @pytest.mark.unit
@@ -132,6 +158,19 @@ class TestCliConfirmLayer:
         node = _find_function(CLI_PATHS, func_name)
         source = ast.dump(node)
         assert "confirm" in source, (
-            f"CLI command {func_name} must prompt via typer.confirm "
-            "(with --yes escape) before a destructive operation"
+            f"CLI command {func_name} must prompt before a destructive operation; "
+            "there is no --yes/-y option that skips it"
+        )
+
+    def test_no_cli_option_skips_a_confirmation(self) -> None:
+        declarations = _option_declarations(CLI_PATHS)
+        assert declarations, "no Typer options found — this gate would check nothing"
+        offenders = [
+            f"{path}:{line} ({command} declares {option})"
+            for command, option, path, line in declarations
+            if option in SKIP_CONFIRMATION_OPTIONS and (command, option) not in ALLOWED_SKIP_OPTIONS
+        ]
+        assert not offenders, (
+            "a CLI option skips a confirmation. Remove it, or allowlist it with a "
+            "reason in ALLOWED_SKIP_OPTIONS:\n" + "\n".join(offenders)
         )

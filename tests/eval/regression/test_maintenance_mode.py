@@ -376,6 +376,7 @@ def _cli(args: list[str], answers: str = ""):
     connect = MagicMock(return_value=(MagicMock(), MagicMock(default_target="home-aria")))
     with patch.object(cli, "_get_connection", connect), \
          patch.object(cli, "_audit", MagicMock()), \
+         patch("vmware_aria._cli_confirm.stdin_is_tty", return_value=True), \
          patch("vmware_aria.ops.maintenance.start_resource_maintenance") as start, \
          patch("vmware_aria.ops.maintenance.end_resource_maintenance") as end:
         start.return_value = {"resource_id": "d0000000-0000-4000-8000-000000000001", "confirmed": True}
@@ -424,10 +425,11 @@ def test_cli_start_runs_after_yes_at_the_prompt() -> None:
     assert start.call_args.kwargs["duration_minutes"] == 60
 
 
-def test_cli_yes_flag_skips_the_prompt() -> None:
+def test_cli_yes_flag_is_unknown_and_writes_nothing() -> None:
     result, _, _, end = _cli(["maintenance", "end", "d0000000-0000-4000-8000-000000000001", "--yes"])
-    assert result.exit_code == 0, result.output
-    end.assert_called_once()
+    assert result.exit_code == 2, result.output
+    assert "No such option" in result.output
+    end.assert_not_called()
 
 
 def test_cli_guarded_names_equal_the_mcp_tool_names() -> None:

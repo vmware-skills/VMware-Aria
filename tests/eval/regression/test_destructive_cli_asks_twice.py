@@ -1,15 +1,13 @@
-"""Aria's irreversible CLI commands ask twice — and keep their ``--yes``.
+"""Aria's irreversible CLI commands ask twice, and no flag skips that.
 
 `delete_report`'s own tool description says "Irreversible" and the command asked
 once, while the rest of the family asks twice for anything annotated
 ``destructiveHint=True``. That gap is what these tests close.
 
-``--yes`` deliberately stays. Removing it was tried and reverted: it buys no
-safety, because `yes | vmware-aria report delete r-1` satisfies any number of
-prompts — this family's own capabilities.md says the prompts "defend the
-mistyped command, not a determined caller". What it does buy is a broken script
-for everyone who had automated the documented flag. Two prompts for the human,
-one declared flag for the caller who has already decided.
+There is no ``--yes``: the family decision is that a destructive CLI write is
+confirmed at a terminal, and a caller without one gets a refusal instead of an
+assumed yes (exit 2). The prompts still defend the mistyped command; the TTY
+requirement is what keeps a pipe from answering for a person.
 """
 
 from __future__ import annotations
@@ -24,6 +22,7 @@ from vmware_aria import cli
 def _invoke(args: list[str], answers: str):
     with patch.object(cli, "_get_connection", return_value=(MagicMock(), MagicMock())), \
          patch.object(cli, "_audit", MagicMock()), \
+         patch("vmware_aria._cli_confirm.stdin_is_tty", return_value=True), \
          patch("vmware_aria.ops.reports.delete_report") as del_report, \
          patch("vmware_aria.ops.alerts.cancel_alert") as cancel:
         del_report.return_value = {"report_id": "r-1"}
@@ -57,18 +56,14 @@ def test_alert_cancel_stops_at_the_second_prompt() -> None:
     cancel.assert_not_called()
 
 
-def test_the_documented_bypass_still_works() -> None:
-    """``--yes`` is documented in cli-reference.md and must keep working.
-
-    It was removed in the first cut of this change on a consistency argument,
-    and the argument was wrong: the flag adds no exposure that `yes |` does not
-    already give, and removing it silently breaks every script that used it.
-    Pinned so the same reasoning does not get re-applied later.
-    """
+def test_the_bypass_flag_is_unknown_and_writes_nothing() -> None:
+    """``--yes`` is no longer an option; Click refuses it before the body runs."""
     result, del_report, _ = _invoke(["report", "delete", "r-1", "--yes"], "")
-    assert result.exit_code == 0, result.output
-    del_report.assert_called_once()
+    assert result.exit_code == 2, result.output
+    assert "No such option" in result.output
+    del_report.assert_not_called()
 
     result, _, cancel = _invoke(["alert", "cancel", "a-1", "--yes"], "")
-    assert result.exit_code == 0, result.output
-    cancel.assert_called_once()
+    assert result.exit_code == 2, result.output
+    assert "No such option" in result.output
+    cancel.assert_not_called()

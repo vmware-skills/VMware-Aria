@@ -7,7 +7,7 @@ from typing import Annotated
 
 import typer
 
-
+from vmware_aria._cli_confirm import confirm_once
 import vmware_aria.cli_options as _compat_exports_0
 TargetOption = _compat_exports_0.TargetOption
 ConfigOption = _compat_exports_0.ConfigOption
@@ -71,13 +71,11 @@ def register_callbacks(runtime):
         alert_id: str,
         target: TargetOption = None,
         config: ConfigOption = None,
-        yes: Annotated[bool, typer.Option("--yes", "-y", help="Skip confirmation prompt")] = False,
     ) -> None:
         """Acknowledge an active alert."""
         from vmware_aria.ops.alerts import acknowledge_alert
 
-        if not yes:
-            runtime.typer.confirm(f"Acknowledge alert {alert_id}?", abort=True)
+        confirm_once(f"Acknowledge alert {alert_id}?", action="Alert acknowledgement")
 
         client, cfg = runtime._get_connection(target, config)
         target_name = target or cfg.default_target or "default"
@@ -91,16 +89,13 @@ def register_callbacks(runtime):
         alert_id: str,
         target: TargetOption = None,
         config: ConfigOption = None,
-        yes: Annotated[bool, typer.Option("--yes", "-y", help="Skip confirmation prompts")] = False,
     ) -> None:
         """Cancel (dismiss) an active alert."""
         from vmware_aria.ops.alerts import cancel_alert
 
-        # Two prompts when a human is driving; `--yes` for a caller who has already
-        # decided. The prompts defend the mistyped id, not a determined caller —
-        # this repo's own docs say so, since `yes |` satisfies them anyway. Removing
-        # the flag would have bought no safety and broken every script using it.
-        if not yes and not runtime._confirm_destructive("alert", alert_id, verb="cancel"):
+        # Two prompts before an irreversible dismissal. There is no flag that
+        # skips them: a caller without a terminal gets exit 2, not a write.
+        if not runtime._confirm_destructive("alert", alert_id, verb="cancel"):
             runtime.console.print("[yellow]Aborted.[/yellow]")
             raise runtime.typer.Exit(1)
 
