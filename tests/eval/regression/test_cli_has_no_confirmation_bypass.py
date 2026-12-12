@@ -11,15 +11,21 @@ EOF as permission. These tests pin the three externally visible edges:
 * ``--dry-run``, which writes nothing, still works without a terminal.
 
 The prompt itself is Click's, so the tests drive it through ``CliRunner``
-input and patch the TTY check that a test harness cannot provide.
+input and patch the TTY check that a test harness cannot provide. The real
+TTY check is also exercised directly here, because every command-flow test
+above replaces it.
 """
 
 from __future__ import annotations
 
+import io
+import sys
 from unittest.mock import MagicMock, patch
 
 import pytest
 from typer.testing import CliRunner
+
+from vmware_aria._cli_confirm import stdin_is_tty
 
 AID = "a0000000-0000-4000-8000-00000000000a"
 RID = "d0000000-0000-4000-8000-000000000001"
@@ -136,3 +142,37 @@ def test_dry_run_still_works_without_a_terminal(args: list[str], op_target: str,
     assert "DRY-RUN" in result.output
     op.assert_not_called()
     connect.assert_not_called()
+
+
+def test_stdin_none_is_not_a_terminal(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(sys, "stdin", None)
+    assert stdin_is_tty() is False
+
+
+def test_string_io_is_not_a_terminal(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(sys, "stdin", io.StringIO())
+    assert stdin_is_tty() is False
+
+
+@pytest.mark.parametrize(
+    "exc",
+    [ValueError("bad stdin"), AttributeError("no isatty"), OSError("closed")],
+    ids=["value-error", "attribute-error", "os-error"],
+)
+def test_isatty_errors_fail_closed(monkeypatch: pytest.MonkeyPatch, exc: Exception) -> None:
+    class RaisingStdin:
+        def isatty(self) -> bool:
+            raise exc
+
+    monkeypatch.setattr(sys, "stdin", RaisingStdin())
+    assert stdin_is_tty() is False
+
+
+class _TtyStdin:
+    def isatty(self) -> bool:
+        return True
+
+
+def test_a_terminal_stdin_is_true(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(sys, "stdin", _TtyStdin())
+    assert stdin_is_tty() is True
