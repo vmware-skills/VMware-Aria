@@ -216,6 +216,7 @@ def _cli(args: list[str], answers: str = ""):
     connect = MagicMock(return_value=(MagicMock(), MagicMock(default_target="home-aria")))
     with patch.object(cli, "_get_connection", connect), \
          patch.object(cli, "_audit", MagicMock()), \
+         patch("vmware_aria._cli_confirm.stdin_is_tty", return_value=True), \
          patch("vmware_aria.ops.alert_notes.add_alert_note") as add, \
          patch("vmware_aria.ops.alert_notes.list_alert_notes") as notes:
         add.return_value = {"alert_id": "a0000000-0000-4000-8000-00000000000a", "created": {"id": "n-1"}, "confirmation_note": None}
@@ -242,9 +243,12 @@ def test_cli_note_add_stops_when_declined_and_runs_when_confirmed() -> None:
     assert accepted.exit_code == 0, accepted.output
     add.assert_called_once()
 
-    flagged, _, add, _ = _cli(["alert", "note-add", "a0000000-0000-4000-8000-00000000000a", "rebooting host", "--yes"])
-    assert flagged.exit_code == 0, flagged.output
-    add.assert_called_once()
+
+def test_cli_note_add_has_no_yes_bypass() -> None:
+    result, _, add, _ = _cli(["alert", "note-add", "a0000000-0000-4000-8000-00000000000a", "rebooting host", "--yes"])
+    assert result.exit_code == 2, result.output
+    assert "No such option" in result.output
+    add.assert_not_called()
 
 
 def test_cli_notes_lists() -> None:

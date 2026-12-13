@@ -252,7 +252,7 @@ vmware-aria health collectors
 vmware-aria health node [--hours 24]        # Aria node memory pressure, watchdog restarts
 vmware-aria health adapters [--kind VMWARE] # stale = last collection older than max(3 x interval, 15 min)
 
-# Maintenance (writes ask once; --yes skips, --dry-run prints the API call without connecting)
+# Maintenance (writes ask once at a terminal — no --yes; --dry-run prints the API call without connecting)
 vmware-aria maintenance start <resource-id> --duration 60   # neither --duration nor --end = until `maintenance end`
 vmware-aria maintenance end <resource-id>
 vmware-aria maintenance schedules [--resource-id <id>]

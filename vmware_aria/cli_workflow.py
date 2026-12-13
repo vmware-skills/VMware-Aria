@@ -5,9 +5,9 @@ this module on its last line — so ``cli.py`` stays near its size limit instead
 of growing past it.
 
 Writes follow ``alert acknowledge`` in ``cli.py``: ``@guarded`` under the MCP
-tool's own name and risk (one deny rule scopes both surfaces), one confirmation
-prompt with ``--yes`` for a caller who has already decided, and ``--dry-run``,
-which prints the API call and makes none — no connection, no request.
+tool's own name and risk (one deny rule scopes both surfaces), one interactive
+confirmation prompt (no flag skips it), and ``--dry-run``, which prints the API
+call and makes none — no connection, no request.
 
 ``cli._get_connection`` / ``cli._audit`` / ``cli._json_output`` are read through
 the module at call time so tests patching them on ``cli`` reach these commands.
@@ -24,13 +24,13 @@ from rich.table import Table
 from vmware_policy import audited, guarded
 
 from vmware_aria import cli as _cli
+from vmware_aria._cli_confirm import confirm_once
 from vmware_aria.cli import ConfigOption, TargetOption, _friendly_errors, alert_app, app, console
 
 maintenance_app = typer.Typer(help="Resource maintenance mode: start, end, schedules.")
 app.add_typer(maintenance_app, name="maintenance")
 
 DryRunOption = Annotated[bool, typer.Option("--dry-run", help="Print the API call without executing it")]
-YesOption = Annotated[bool, typer.Option("--yes", "-y", help="Skip the confirmation prompt")]
 LimitOption = Annotated[int, typer.Option("--limit", "-n", help="Page size, 1-500")]
 OffsetOption = Annotated[int, typer.Option("--offset", help="Rows to skip; the next-page offset is printed below the table")]
 
@@ -102,7 +102,6 @@ def maintenance_start(
     duration: Annotated[int | None, typer.Option("--duration", help="Window length in minutes")] = None,
     end: Annotated[int | None, typer.Option("--end", help="Window end, epoch milliseconds")] = None,
     dry_run: DryRunOption = False,
-    yes: YesOption = False,
     target: TargetOption = None,
     config: ConfigOption = None,
 ) -> None:
@@ -124,8 +123,10 @@ def maintenance_start(
         window = f"until {end} (epoch ms)"
     else:
         window = "with NO end (until `vmware-aria maintenance end`)"
-    if not yes:
-        typer.confirm(f"Put resource {rid} in maintenance {window}? Alerting and collection stop.", abort=True)
+    confirm_once(
+        f"Put resource {rid} in maintenance {window}? Alerting and collection stop.",
+        action="Maintenance start",
+    )
 
     client, target_name = _connect(target, config)
     result = start_resource_maintenance(
@@ -140,7 +141,6 @@ def maintenance_start(
 def maintenance_end(
     resource_id: Annotated[str, typer.Argument(help="Resource UUID (from `vmware-aria resource list`)")],
     dry_run: DryRunOption = False,
-    yes: YesOption = False,
     target: TargetOption = None,
     config: ConfigOption = None,
 ) -> None:
@@ -151,8 +151,10 @@ def maintenance_end(
     if dry_run:
         _print_dry_run("DELETE", f"/resources/{rid}/maintained", target)
         return
-    if not yes:
-        typer.confirm(f"Take resource {rid} out of maintenance? Alerting and collection resume.", abort=True)
+    confirm_once(
+        f"Take resource {rid} out of maintenance? Alerting and collection resume.",
+        action="Maintenance end",
+    )
 
     client, target_name = _connect(target, config)
     try:
@@ -233,7 +235,6 @@ def alert_note_add(
     alert_id: str,
     text: Annotated[str, typer.Argument(help="Note text: who is handling the alert, what was done")],
     dry_run: DryRunOption = False,
-    yes: YesOption = False,
     target: TargetOption = None,
     config: ConfigOption = None,
 ) -> None:
@@ -245,8 +246,7 @@ def alert_note_add(
     if dry_run:
         _print_dry_run("POST", f"/alerts/{aid}/notes", target, body={"content": content})
         return
-    if not yes:
-        typer.confirm(f"Add this note to alert {aid}?", abort=True)
+    confirm_once(f"Add this note to alert {aid}?", action="Alert note")
 
     client, target_name = _connect(target, config)
     result = add_alert_note(client, aid, content, audit_logger=_cli._audit, target_name=target_name)

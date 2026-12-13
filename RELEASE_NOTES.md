@@ -1,3 +1,15 @@
+## Unreleased — CLI confirmation bypass removed
+
+The six destructive CLI commands (`alert acknowledge`, `alert cancel`, `alert note-add`,
+`maintenance start`, `maintenance end`, `report delete`) no longer accept `--yes`/`-y`.
+Each asks at an interactive terminal; when stdin is not a TTY it prints a teaching error and
+exits 2 without connecting or writing. `--dry-run`, where the command offers it, still runs
+without a terminal and writes nothing. MCP `confirm` gates are unchanged. This reverses the
+v1.9.1 decision that kept `--yes`; `yes |` no longer answers for a person because a pipe is
+not a TTY.
+
+中文：CLI 六个破坏性命令不再接受 `--yes`/`-y`；必须在交互终端确认，非 TTY 输入会输出教学性错误并以 exit 2 中止，不连接、不写入。`--dry-run` 仍可在非终端环境查看请求且不写入。MCP 的 `confirm` 确认门不变。这撤销了 v1.9.1 保留 `--yes` 的决定；管道不是 TTY，`yes |` 不再能替人作答。
+
 ## v2.4.8 (2026-11-19) — Compatible MCP result contracts
 
 Use shared offset continuation calculations and offset-aware envelopes where applicable. Requires vmware-policy>=1.26.0. Tool names, arguments, defaults and confirmation checks are unchanged.
