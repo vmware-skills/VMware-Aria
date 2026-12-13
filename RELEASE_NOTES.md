@@ -1,4 +1,10 @@
-## Unreleased — CLI confirmation bypass removed
+## v2.5.0 (2026-12-13)
+
+Remove CLI confirmation bypass flags; require interactive confirmation for protected writes while retaining dry-run previews.
+
+Validation details and remaining device/SDK limits are retained in the following entries. Local synthetic checks do not establish new live backend compatibility.
+
+### Included change — CLI confirmation bypass removed
 
 The six destructive CLI commands (`alert acknowledge`, `alert cancel`, `alert note-add`,
 `maintenance start`, `maintenance end`, `report delete`) no longer accept `--yes`/`-y`.
