@@ -2,6 +2,18 @@
 
 # VMware-Aria
 
+<!-- weekly-highlights:2026-12-07:start -->
+## This week — 7–13 December 2026
+
+Based on main and published releases at the time of this update.
+
+- Released 2.5.0: removed --yes/-y confirmation bypasses from six protected CLI write commands.
+- Non-TTY execution refuses protected writes; interactive confirmation and existing dry-run previews remain.
+- Source, installed-package and family checks passed. This does not add new Aria API capabilities or backend compatibility claims.
+
+See [release notes](RELEASE_NOTES.md) for details.
+<!-- weekly-highlights:2026-12-07:end -->
+
 <a id="readme-overview"></a>
 
 Investigate performance, alerts and capacity with Aria Operations evidence.

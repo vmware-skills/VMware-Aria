@@ -1754,6 +1754,22 @@ This release tracks vmware-pilot v1.5.17 (new `investigate_alert` template + `re
 
 # Release Notes
 
+<!-- weekly-highlights:2026-12-07:start -->
+## This week — 7–13 December 2026
+
+Based on main and published releases at the time of this update.
+
+- Released 2.5.0: removed --yes/-y confirmation bypasses from six protected CLI write commands.
+- Non-TTY execution refuses protected writes; interactive confirmation and existing dry-run previews remain.
+- Source, installed-package and family checks passed. This does not add new Aria API capabilities or backend compatibility claims.
+
+### 中文
+
+- 发布 2.5.0：移除六条受保护 CLI 写命令的 --yes/-y 确认旁路。
+- 无终端交互时拒绝受保护写操作，保留交互确认与已有 dry-run 预览。
+- 源码、安装包和家族检查通过；本次不新增 Aria API 能力，也不扩大后端兼容性声明。
+<!-- weekly-highlights:2026-12-07:end -->
+
 ## v1.4.5 — 2026-04-03
 
 - **Security**: bump pygments 2.19.2 → 2.20.0 (fix ReDoS CVE in GUID matching regex)
