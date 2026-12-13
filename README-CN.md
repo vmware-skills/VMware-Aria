@@ -2,6 +2,18 @@
 
 # VMware-Aria
 
+<!-- weekly-highlights:2026-12-07:start -->
+## 本周更新 — 2026 年 12 月 7–13 日
+
+以下区分截至本次更新时的主线改动与已发布内容。
+
+- 发布 2.5.0：移除六条受保护 CLI 写命令的 --yes/-y 确认旁路。
+- 无终端交互时拒绝受保护写操作，保留交互确认与已有 dry-run 预览。
+- 源码、安装包和家族检查通过；本次不新增 Aria API 能力，也不扩大后端兼容性声明。
+
+详见[发布说明](RELEASE_NOTES.md)。
+<!-- weekly-highlights:2026-12-07:end -->
+
 <a id="readme-overview"></a>
 
 用 Aria Operations 的证据调查性能、告警与容量。
