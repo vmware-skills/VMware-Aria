@@ -19,3 +19,5 @@ env/
 .DS_Store
 .trae/
 skills-lock.json
+
+/local-tests.xml
