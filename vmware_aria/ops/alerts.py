@@ -431,6 +431,19 @@ def list_alerts(
         total=total_count,
         offset=offset,
         resource_names_note=resource_names_note,
+        coverage={
+            "collection_scope": "retained_alert_records",
+            "active_only": active_only,
+            "time_filter": None,
+            "retention_window": None,
+            "historical_completeness": "unknown",
+            "cancellation_event_completeness": "unknown",
+            "note": (
+                "Pagination describes the returned retained collection only. "
+                "Even active_only=false and a completed page walk do not establish "
+                "complete historical alert starts or cancellation events."
+            ),
+        },
     )
 
 

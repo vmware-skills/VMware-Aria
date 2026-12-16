@@ -40,6 +40,13 @@ def list_alerts(
     when the API reports no size), truncated, hint, next_offset. Check
     truncated before calling this the complete set.
 
+    coverage describes retained alert records, requested active_only and unknown
+    historical/cancellation-event completeness. There is no time filter or known
+    retention window in this query. active_only=False includes retained records
+    beyond the active-only filter; it does not establish a complete event history.
+    Even when next_offset is null, limit any no-start/no-cancellation statement
+    to the returned collection and keep full historical coverage unknown.
+
     Page it: limit is the page size (1-500; 0, negatives and anything above 500
     are rejected, not clamped), offset is how many rows to skip, and
     next_offset is the offset of the next page — pass it back as offset and
