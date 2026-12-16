@@ -1,3 +1,9 @@
+## Unreleased
+
+Exact inclusive metric windows now filter raw and summary points, report discarded neighbours, and can be selected through absolute MCP bounds.
+
+中文：指标按精确包含端点的窗口过滤 raw/summary，报告剔除邻点数，MCP 可传绝对时间边界。
+
 ## v2.5.0 (2026-12-13)
 
 Remove CLI confirmation bypass flags; require interactive confirmation for protected writes while retaining dry-run previews.

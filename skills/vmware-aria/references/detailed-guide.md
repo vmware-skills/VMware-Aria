@@ -444,3 +444,5 @@ These choices reduce the data placed in the model context for a focused
 question. Fetching every page can cost as much as, or more than, a larger
 response; this is selective retrieval, not lossless compression. Response
 bytes are not an exact model-token count.
+
+[Investigation time and source contract](investigation-evidence.md).

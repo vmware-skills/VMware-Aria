@@ -400,7 +400,18 @@ def get_resource_metrics(
     # Pure query endpoint — idempotent, safe to retry transient gateway errors.
     data = client.post(f"/resources/{resource_id}/stats/query", json_data=payload, retries=1)
 
-    metrics = {key: points for key, points in _parse_stat_series(data).items() if points}
+    # Aria can include neighbouring rollup points beyond the requested bounds.
+    # Apply the same inclusive window before raw output and summary statistics.
+    parsed = _parse_stat_series(data)
+    in_window = {
+        key: [p for p in points if begin_time_ms <= p["timestamp_ms"] <= end_time_ms]
+        for key, points in parsed.items()
+    }
+    excluded = {
+        key: len(points) - len(in_window[key])
+        for key, points in parsed.items() if len(points) != len(in_window[key])
+    }
+    metrics = {key: points for key, points in in_window.items() if points}
     # A key that is not collected and a key with no points in the window both
     # come back as simply absent — live 8.18.7 answers {"values": []} for
     # either (2026-09-13). Only the resource's stat-key list tells them apart,
@@ -416,6 +427,7 @@ def get_resource_metrics(
         "resource_id": resource_id,
         "window_begin_ms": begin_time_ms,
         "window_end_ms": end_time_ms,
+        "excluded_outside_window": excluded,
         "mode": "summary" if summary else "raw",
         "interval": _interval_report(data, interval_type, interval_quantity, rollup_type),
         **series,

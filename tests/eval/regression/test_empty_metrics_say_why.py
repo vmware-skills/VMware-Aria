@@ -25,6 +25,14 @@ from tests.eval.regression._live_8187 import api_error, body
 VM = "11111111-2222-4333-8444-555555555555"
 
 
+@pytest.fixture(autouse=True)
+def fixed_query_clock(monkeypatch):
+    data = body("stats_query_mixed.json")
+    timestamps = [t for row in data["values"] for stat in row["stat-list"]["stat"]
+                  for t in stat.get("timestamps", [])]
+    monkeypatch.setattr("time.time", lambda: max(timestamps) / 1000)
+
+
 def _client(query_answer, statkeys_answer=None) -> MagicMock:
     client = MagicMock(name="AriaClient")
     client.post.return_value = query_answer

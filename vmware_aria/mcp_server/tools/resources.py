@@ -98,6 +98,8 @@ def get_resource_metrics(
     interval_quantity: int = 5,
     summary: bool = False,
     target: Optional[str] = None,
+    begin_time_ms: Optional[int] = None,
+    end_time_ms: Optional[int] = None,
 ) -> dict:
     """[READ] Fetch time-series metric statistics for a resource.
 
@@ -108,6 +110,9 @@ def get_resource_metrics(
     changed, at most 50, most recent kept), and missing (one entry per requested
     key with no points: not_collected_for_resource with similar_keys to try,
     no_data_in_window, resource_reports_no_stat_keys, or undetermined).
+    Raw and summary include only points within returned inclusive window bounds;
+    excluded_outside_window counts discarded neighbouring points per key. For a
+    historical investigation pass absolute begin_time_ms/end_time_ms.
     Never report a missing key as zero. Prefer summary=True for windows over a
     few hours. Over days or weeks, set interval_type="DAYS" (or "HOURS"): the
     default is one point per 5 minutes, about 8,600 per key for a month. Each
@@ -132,6 +137,8 @@ def get_resource_metrics(
             Default 5 (with MINUTES: Aria's 5-minute collection).
         summary: Return per-metric summaries instead of every point. Default False.
         target: Aria target name from config; default when omitted.
+        begin_time_ms: Inclusive epoch-ms start; overrides hours for a frozen window.
+        end_time_ms: Inclusive epoch-ms end; defaults to now. Preserve returned bounds.
     """
     from vmware_aria.mcp_server import server
 
@@ -148,8 +155,10 @@ def get_resource_metrics(
         except ValueError as e:
             return {"error": server._safe_error(e, "get_resource_metrics")}
         client = server._get_connection(target)
-        end_ms = int(_time.time() * 1000)
-        begin_ms = end_ms - (hours * 3_600_000)
+        end_ms = end_time_ms if end_time_ms is not None else int(_time.time() * 1000)
+        begin_ms = begin_time_ms if begin_time_ms is not None else end_ms - (hours * 3_600_000)
+        if begin_ms > end_ms:
+            return {"error": "begin_time_ms must be <= end_time_ms"}
         return _get_metrics(
             client, resource_id, metric_keys, begin_time_ms=begin_ms, end_time_ms=end_ms,
             rollup_type=rollup_type, interval_type=interval_type,
