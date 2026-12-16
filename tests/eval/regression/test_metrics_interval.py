@@ -19,6 +19,11 @@ T0 = 1789200000000
 DAY = 86_400_000
 
 
+@pytest.fixture(autouse=True)
+def fixed_query_clock(monkeypatch):
+    monkeypatch.setattr("time.time", lambda: (T0 + 3 * DAY) / 1000)
+
+
 def _stats_body(key: str, values: list[float], step: int = DAY) -> dict:
     return {
         "values": [

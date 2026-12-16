@@ -63,7 +63,7 @@ def test_metrics_response_parses_stat_list_nesting() -> None:
             }
         ]
     }
-    result = get_resource_metrics(client, "b0000000-0000-4000-8000-000000000001", ["cpu|usage_average"])
+    result = get_resource_metrics(client, "b0000000-0000-4000-8000-000000000001", ["cpu|usage_average"], begin_time_ms=1000, end_time_ms=2000)
     assert result["metrics"]["cpu|usage_average"] == [
         {"timestamp_ms": 1000, "value": 1.5},
         {"timestamp_ms": 2000, "value": 2.5},

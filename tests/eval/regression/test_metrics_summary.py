@@ -19,6 +19,12 @@ T0 = 1789200000000
 STEP = 300_000
 
 
+@pytest.fixture(autouse=True)
+def fixed_query_clock(monkeypatch):
+    # These historical wire fixtures must lie in the default query window.
+    monkeypatch.setattr("time.time", lambda: (T0 + 2 * STEP) / 1000)
+
+
 def _series(values: list[float]) -> list[dict]:
     return [{"timestamp_ms": T0 + i * STEP, "value": v} for i, v in enumerate(values)]
 
@@ -219,6 +225,7 @@ def test_get_resource_metrics_summary_carries_p95():
 
     client = MagicMock()
     client.post.return_value = _stats_body({"cpu|usage_average": [float(v) for v in range(1, 101)]})
-    result = get_resource_metrics(client, RID, ["cpu|usage_average"], summary=True)
+    result = get_resource_metrics(client, RID, ["cpu|usage_average"],
+                                  begin_time_ms=T0, end_time_ms=T0+100*STEP, summary=True)
 
     assert result["summary"]["cpu|usage_average"]["p95"] == 95.0
