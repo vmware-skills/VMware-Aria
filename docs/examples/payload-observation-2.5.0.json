@@ -1,0 +1,867 @@
+{
+  "started_at": "2026-12-16T05:49:15.434847+00:00",
+  "packages": {
+    "vmware-aria": "2.5.0",
+    "vmware-policy": "1.26.0",
+    "mcp": "1.30.0",
+    "tiktoken": "0.12.0"
+  },
+  "measurements": [
+    {
+      "sample": "local-index",
+      "tool": "search_api_operations",
+      "arguments": {
+        "query": "/api/resources",
+        "limit": 20
+      },
+      "utf8_bytes": 5330,
+      "cl100k_base": 1415,
+      "seconds": 0.272,
+      "isError": false,
+      "fields_bytes": {
+        "query": 16,
+        "total_matches": 2,
+        "returned": 2,
+        "operations": 3694,
+        "note": 266
+      },
+      "returned": 20
+    },
+    {
+      "sample": "VirtualMachine",
+      "tool": "list_resources",
+      "arguments": {
+        "resource_kind": "VirtualMachine",
+        "limit": 1
+      },
+      "utf8_bytes": 500,
+      "cl100k_base": 166,
+      "seconds": 0.218,
+      "isError": false,
+      "fields_bytes": {
+        "items": 257,
+        "returned": 1,
+        "limit": 1,
+        "total": 2,
+        "truncated": 4,
+        "hint": 81
+      },
+      "returned": 1,
+      "total": 15,
+      "truncated": true
+    },
+    {
+      "sample": "VirtualMachine",
+      "tool": "get_resource",
+      "arguments": {
+        "resource_id": "<sample-id>"
+      },
+      "utf8_bytes": 691,
+      "cl100k_base": 259,
+      "seconds": 0.174,
+      "isError": false,
+      "fields_bytes": {
+        "id": 38,
+        "name": 14,
+        "kind": 16,
+        "adapter_kind": 8,
+        "description": 2,
+        "health_color": 7,
+        "health_score": 5,
+        "risk_color": 7,
+        "risk_score": 3,
+        "efficiency_color": 7,
+        "efficiency_score": 5,
+        "identifiers": 236,
+        "status_states": 50
+      }
+    },
+    {
+      "sample": "VirtualMachine",
+      "tool": "get_api_path",
+      "arguments": {
+        "path": "/api/resources/<sample-id>"
+      },
+      "utf8_bytes": 4381,
+      "cl100k_base": 1292,
+      "seconds": 0.079,
+      "isError": false,
+      "fields_bytes": {
+        "path": 53,
+        "operation": 21,
+        "summary": 47,
+        "index": 14,
+        "product_version": 8,
+        "truncated": 5,
+        "body": 2840
+      },
+      "truncated": false
+    },
+    {
+      "sample": "VirtualMachine",
+      "tool": "get_resource_properties",
+      "arguments": {
+        "resource_id": "<sample-id>",
+        "limit": 500
+      },
+      "utf8_bytes": 4926,
+      "cl100k_base": 1584,
+      "seconds": 0.06,
+      "isError": false,
+      "fields_bytes": {
+        "items": 3449,
+        "returned": 2,
+        "limit": 3,
+        "total": 2,
+        "truncated": 5,
+        "hint": 4,
+        "offset": 1,
+        "next_offset": 4,
+        "resource_id": 38
+      },
+      "returned": 58,
+      "total": 58,
+      "truncated": false,
+      "next_offset": null
+    },
+    {
+      "sample": "VirtualMachine",
+      "tool": "get_resource_properties",
+      "arguments": {
+        "resource_id": "<sample-id>",
+        "limit": 500,
+        "name_filter": "summary|"
+      },
+      "utf8_bytes": 2203,
+      "cl100k_base": 702,
+      "seconds": 0.054,
+      "isError": false,
+      "fields_bytes": {
+        "items": 1452,
+        "returned": 2,
+        "limit": 3,
+        "total": 2,
+        "truncated": 5,
+        "hint": 4,
+        "offset": 1,
+        "next_offset": 4,
+        "resource_id": 38
+      },
+      "returned": 25,
+      "total": 25,
+      "truncated": false,
+      "next_offset": null
+    },
+    {
+      "sample": "VirtualMachine",
+      "tool": "get_resource_properties",
+      "arguments": {
+        "resource_id": "<sample-id>",
+        "name_filter": "summary|",
+        "limit": 10,
+        "offset": 0
+      },
+      "utf8_bytes": 1073,
+      "cl100k_base": 359,
+      "seconds": 0.035,
+      "isError": false,
+      "fields_bytes": {
+        "items": 559,
+        "returned": 2,
+        "limit": 2,
+        "total": 2,
+        "truncated": 4,
+        "hint": 101,
+        "offset": 1,
+        "next_offset": 2,
+        "resource_id": 38
+      },
+      "returned": 10,
+      "total": 25,
+      "truncated": true,
+      "next_offset": 10
+    },
+    {
+      "sample": "VirtualMachine",
+      "tool": "get_resource_properties",
+      "arguments": {
+        "resource_id": "<sample-id>",
+        "name_filter": "summary|",
+        "limit": 10,
+        "offset": 10
+      },
+      "utf8_bytes": 1110,
+      "cl100k_base": 352,
+      "seconds": 0.045,
+      "isError": false,
+      "fields_bytes": {
+        "items": 593,
+        "returned": 2,
+        "limit": 2,
+        "total": 2,
+        "truncated": 4,
+        "hint": 103,
+        "offset": 2,
+        "next_offset": 2,
+        "resource_id": 38
+      },
+      "returned": 10,
+      "total": 25,
+      "truncated": true,
+      "next_offset": 20
+    },
+    {
+      "sample": "VirtualMachine",
+      "tool": "get_resource_properties",
+      "arguments": {
+        "resource_id": "<sample-id>",
+        "name_filter": "summary|",
+        "limit": 10,
+        "offset": 20
+      },
+      "utf8_bytes": 808,
+      "cl100k_base": 269,
+      "seconds": 0.037,
+      "isError": false,
+      "fields_bytes": {
+        "items": 300,
+        "returned": 1,
+        "limit": 2,
+        "total": 2,
+        "truncated": 4,
+        "hint": 203,
+        "offset": 2,
+        "next_offset": 4,
+        "resource_id": 38
+      },
+      "returned": 5,
+      "total": 25,
+      "truncated": true,
+      "next_offset": null
+    },
+    {
+      "sample": "VirtualMachine",
+      "tool": "get_resource_relationships",
+      "arguments": {
+        "resource_id": "<sample-id>",
+        "relationship_type": "PARENT",
+        "limit": 500
+      },
+      "utf8_bytes": 635,
+      "cl100k_base": 239,
+      "seconds": 0.034,
+      "isError": false,
+      "fields_bytes": {
+        "items": 297,
+        "returned": 1,
+        "limit": 3,
+        "total": 1,
+        "truncated": 5,
+        "hint": 4,
+        "offset": 1,
+        "next_offset": 4,
+        "resource_id": 38,
+        "relationship_type": 8,
+        "direction_note": 4
+      },
+      "returned": 2,
+      "total": 2,
+      "truncated": false,
+      "next_offset": null
+    },
+    {
+      "sample": "VirtualMachine",
+      "tool": "get_resource_relationships",
+      "arguments": {
+        "resource_id": "<sample-id>",
+        "relationship_type": "PARENT",
+        "limit": 1,
+        "offset": 0
+      },
+      "utf8_bytes": 531,
+      "cl100k_base": 195,
+      "seconds": 0.032,
+      "isError": false,
+      "fields_bytes": {
+        "items": 144,
+        "returned": 1,
+        "limit": 1,
+        "total": 1,
+        "truncated": 4,
+        "hint": 99,
+        "offset": 1,
+        "next_offset": 1,
+        "resource_id": 38,
+        "relationship_type": 8,
+        "direction_note": 4
+      },
+      "returned": 1,
+      "total": 2,
+      "truncated": true,
+      "next_offset": 1
+    },
+    {
+      "sample": "VirtualMachine",
+      "tool": "get_resource_relationships",
+      "arguments": {
+        "resource_id": "<sample-id>",
+        "relationship_type": "PARENT",
+        "limit": 1,
+        "offset": 1
+      },
+      "utf8_bytes": 644,
+      "cl100k_base": 226,
+      "seconds": 0.041,
+      "isError": false,
+      "fields_bytes": {
+        "items": 153,
+        "returned": 1,
+        "limit": 1,
+        "total": 1,
+        "truncated": 4,
+        "hint": 200,
+        "offset": 1,
+        "next_offset": 4,
+        "resource_id": 38,
+        "relationship_type": 8,
+        "direction_note": 4
+      },
+      "returned": 1,
+      "total": 2,
+      "truncated": true,
+      "next_offset": null
+    },
+    {
+      "sample": "HostSystem",
+      "tool": "list_resources",
+      "arguments": {
+        "resource_kind": "HostSystem",
+        "limit": 1
+      },
+      "utf8_bytes": 495,
+      "cl100k_base": 168,
+      "seconds": 0.061,
+      "isError": false,
+      "fields_bytes": {
+        "items": 254,
+        "returned": 1,
+        "limit": 1,
+        "total": 1,
+        "truncated": 4,
+        "hint": 80
+      },
+      "returned": 1,
+      "total": 2,
+      "truncated": true
+    },
+    {
+      "sample": "HostSystem",
+      "tool": "get_resource",
+      "arguments": {
+        "resource_id": "<sample-id>"
+      },
+      "utf8_bytes": 729,
+      "cl100k_base": 266,
+      "seconds": 0.034,
+      "isError": false,
+      "fields_bytes": {
+        "id": 38,
+        "name": 15,
+        "kind": 12,
+        "adapter_kind": 8,
+        "description": 2,
+        "health_color": 7,
+        "health_score": 5,
+        "risk_color": 7,
+        "risk_score": 3,
+        "efficiency_color": 7,
+        "efficiency_score": 5,
+        "identifiers": 141,
+        "status_states": 150
+      }
+    },
+    {
+      "sample": "HostSystem",
+      "tool": "get_api_path",
+      "arguments": {
+        "path": "/api/resources/<sample-id>"
+      },
+      "utf8_bytes": 4346,
+      "cl100k_base": 1309,
+      "seconds": 0.122,
+      "isError": false,
+      "fields_bytes": {
+        "path": 53,
+        "operation": 21,
+        "summary": 47,
+        "index": 14,
+        "product_version": 8,
+        "truncated": 5,
+        "body": 2885
+      },
+      "truncated": false
+    },
+    {
+      "sample": "HostSystem",
+      "tool": "get_resource_properties",
+      "arguments": {
+        "resource_id": "<sample-id>",
+        "limit": 500
+      },
+      "utf8_bytes": 7358,
+      "cl100k_base": 2373,
+      "seconds": 0.044,
+      "isError": false,
+      "fields_bytes": {
+        "items": 5375,
+        "returned": 2,
+        "limit": 3,
+        "total": 2,
+        "truncated": 5,
+        "hint": 4,
+        "offset": 1,
+        "next_offset": 4,
+        "resource_id": 38
+      },
+      "returned": 81,
+      "total": 81,
+      "truncated": false,
+      "next_offset": null
+    },
+    {
+      "sample": "HostSystem",
+      "tool": "get_resource_properties",
+      "arguments": {
+        "resource_id": "<sample-id>",
+        "limit": 500,
+        "name_filter": "summary|"
+      },
+      "utf8_bytes": 799,
+      "cl100k_base": 277,
+      "seconds": 0.04,
+      "isError": false,
+      "fields_bytes": {
+        "items": 424,
+        "returned": 1,
+        "limit": 3,
+        "total": 1,
+        "truncated": 5,
+        "hint": 4,
+        "offset": 1,
+        "next_offset": 4,
+        "resource_id": 38
+      },
+      "returned": 8,
+      "total": 8,
+      "truncated": false,
+      "next_offset": null
+    },
+    {
+      "sample": "HostSystem",
+      "tool": "get_resource_properties",
+      "arguments": {
+        "resource_id": "<sample-id>",
+        "name_filter": "summary|",
+        "limit": 10,
+        "offset": 0
+      },
+      "utf8_bytes": 798,
+      "cl100k_base": 277,
+      "seconds": 0.034,
+      "isError": false,
+      "fields_bytes": {
+        "items": 424,
+        "returned": 1,
+        "limit": 2,
+        "total": 1,
+        "truncated": 5,
+        "hint": 4,
+        "offset": 1,
+        "next_offset": 4,
+        "resource_id": 38
+      },
+      "returned": 8,
+      "total": 8,
+      "truncated": false,
+      "next_offset": null
+    },
+    {
+      "sample": "HostSystem",
+      "tool": "get_resource_relationships",
+      "arguments": {
+        "resource_id": "<sample-id>",
+        "relationship_type": "PARENT",
+        "limit": 500
+      },
+      "utf8_bytes": 625,
+      "cl100k_base": 233,
+      "seconds": 0.035,
+      "isError": false,
+      "fields_bytes": {
+        "items": 287,
+        "returned": 1,
+        "limit": 3,
+        "total": 1,
+        "truncated": 5,
+        "hint": 4,
+        "offset": 1,
+        "next_offset": 4,
+        "resource_id": 38,
+        "relationship_type": 8,
+        "direction_note": 4
+      },
+      "returned": 2,
+      "total": 2,
+      "truncated": false,
+      "next_offset": null
+    },
+    {
+      "sample": "HostSystem",
+      "tool": "get_resource_relationships",
+      "arguments": {
+        "resource_id": "<sample-id>",
+        "relationship_type": "PARENT",
+        "limit": 1,
+        "offset": 0
+      },
+      "utf8_bytes": 522,
+      "cl100k_base": 190,
+      "seconds": 0.03,
+      "isError": false,
+      "fields_bytes": {
+        "items": 135,
+        "returned": 1,
+        "limit": 1,
+        "total": 1,
+        "truncated": 4,
+        "hint": 99,
+        "offset": 1,
+        "next_offset": 1,
+        "resource_id": 38,
+        "relationship_type": 8,
+        "direction_note": 4
+      },
+      "returned": 1,
+      "total": 2,
+      "truncated": true,
+      "next_offset": 1
+    },
+    {
+      "sample": "HostSystem",
+      "tool": "get_resource_relationships",
+      "arguments": {
+        "resource_id": "<sample-id>",
+        "relationship_type": "PARENT",
+        "limit": 1,
+        "offset": 1
+      },
+      "utf8_bytes": 643,
+      "cl100k_base": 225,
+      "seconds": 0.065,
+      "isError": false,
+      "fields_bytes": {
+        "items": 152,
+        "returned": 1,
+        "limit": 1,
+        "total": 1,
+        "truncated": 4,
+        "hint": 200,
+        "offset": 1,
+        "next_offset": 4,
+        "resource_id": 38,
+        "relationship_type": 8,
+        "direction_note": 4
+      },
+      "returned": 1,
+      "total": 2,
+      "truncated": true,
+      "next_offset": null
+    },
+    {
+      "sample": "ClusterComputeResource",
+      "tool": "list_resources",
+      "arguments": {
+        "resource_kind": "ClusterComputeResource",
+        "limit": 1
+      },
+      "utf8_bytes": 424,
+      "cl100k_base": 150,
+      "seconds": 0.036,
+      "isError": false,
+      "fields_bytes": {
+        "items": 258,
+        "returned": 1,
+        "limit": 1,
+        "total": 1,
+        "truncated": 5,
+        "hint": 4
+      },
+      "returned": 1,
+      "total": 1,
+      "truncated": false
+    },
+    {
+      "sample": "ClusterComputeResource",
+      "tool": "get_resource",
+      "arguments": {
+        "resource_id": "<sample-id>"
+      },
+      "utf8_bytes": 559,
+      "cl100k_base": 214,
+      "seconds": 0.032,
+      "isError": false,
+      "fields_bytes": {
+        "id": 38,
+        "name": 7,
+        "kind": 24,
+        "adapter_kind": 8,
+        "description": 2,
+        "health_color": 7,
+        "health_score": 5,
+        "risk_color": 7,
+        "risk_score": 3,
+        "efficiency_color": 7,
+        "efficiency_score": 5,
+        "identifiers": 115,
+        "status_states": 50
+      }
+    },
+    {
+      "sample": "ClusterComputeResource",
+      "tool": "get_api_path",
+      "arguments": {
+        "path": "/api/resources/<sample-id>"
+      },
+      "utf8_bytes": 3665,
+      "cl100k_base": 1167,
+      "seconds": 0.038,
+      "isError": false,
+      "fields_bytes": {
+        "path": 53,
+        "operation": 21,
+        "summary": 47,
+        "index": 14,
+        "product_version": 8,
+        "truncated": 5,
+        "body": 2420
+      },
+      "truncated": false
+    },
+    {
+      "sample": "ClusterComputeResource",
+      "tool": "get_resource_properties",
+      "arguments": {
+        "resource_id": "<sample-id>",
+        "limit": 500
+      },
+      "utf8_bytes": 2920,
+      "cl100k_base": 873,
+      "seconds": 0.032,
+      "isError": false,
+      "fields_bytes": {
+        "items": 2037,
+        "returned": 2,
+        "limit": 3,
+        "total": 2,
+        "truncated": 5,
+        "hint": 4,
+        "offset": 1,
+        "next_offset": 4,
+        "resource_id": 38
+      },
+      "returned": 31,
+      "total": 31,
+      "truncated": false,
+      "next_offset": null
+    },
+    {
+      "sample": "ClusterComputeResource",
+      "tool": "get_resource_properties",
+      "arguments": {
+        "resource_id": "<sample-id>",
+        "limit": 500,
+        "name_filter": "summary|"
+      },
+      "utf8_bytes": 767,
+      "cl100k_base": 263,
+      "seconds": 0.039,
+      "isError": false,
+      "fields_bytes": {
+        "items": 392,
+        "returned": 1,
+        "limit": 3,
+        "total": 1,
+        "truncated": 5,
+        "hint": 4,
+        "offset": 1,
+        "next_offset": 4,
+        "resource_id": 38
+      },
+      "returned": 8,
+      "total": 8,
+      "truncated": false,
+      "next_offset": null
+    },
+    {
+      "sample": "ClusterComputeResource",
+      "tool": "get_resource_properties",
+      "arguments": {
+        "resource_id": "<sample-id>",
+        "name_filter": "summary|",
+        "limit": 10,
+        "offset": 0
+      },
+      "utf8_bytes": 766,
+      "cl100k_base": 263,
+      "seconds": 0.032,
+      "isError": false,
+      "fields_bytes": {
+        "items": 392,
+        "returned": 1,
+        "limit": 2,
+        "total": 1,
+        "truncated": 5,
+        "hint": 4,
+        "offset": 1,
+        "next_offset": 4,
+        "resource_id": 38
+      },
+      "returned": 8,
+      "total": 8,
+      "truncated": false,
+      "next_offset": null
+    },
+    {
+      "sample": "ClusterComputeResource",
+      "tool": "get_resource_relationships",
+      "arguments": {
+        "resource_id": "<sample-id>",
+        "relationship_type": "PARENT",
+        "limit": 500
+      },
+      "utf8_bytes": 433,
+      "cl100k_base": 168,
+      "seconds": 0.058,
+      "isError": false,
+      "fields_bytes": {
+        "items": 135,
+        "returned": 1,
+        "limit": 3,
+        "total": 1,
+        "truncated": 5,
+        "hint": 4,
+        "offset": 1,
+        "next_offset": 4,
+        "resource_id": 38,
+        "relationship_type": 8,
+        "direction_note": 4
+      },
+      "returned": 1,
+      "total": 1,
+      "truncated": false,
+      "next_offset": null
+    },
+    {
+      "sample": "ClusterComputeResource",
+      "tool": "get_resource_relationships",
+      "arguments": {
+        "resource_id": "<sample-id>",
+        "relationship_type": "PARENT",
+        "limit": 1,
+        "offset": 0
+      },
+      "utf8_bytes": 431,
+      "cl100k_base": 168,
+      "seconds": 0.029,
+      "isError": false,
+      "fields_bytes": {
+        "items": 135,
+        "returned": 1,
+        "limit": 1,
+        "total": 1,
+        "truncated": 5,
+        "hint": 4,
+        "offset": 1,
+        "next_offset": 4,
+        "resource_id": 38,
+        "relationship_type": 8,
+        "direction_note": 4
+      },
+      "returned": 1,
+      "total": 1,
+      "truncated": false,
+      "next_offset": null
+    }
+  ],
+  "checks": [
+    {
+      "sample": "VirtualMachine",
+      "identity_name_kind_equal": true,
+      "compact_fields": 13,
+      "raw_body_fields": 10
+    },
+    {
+      "sample": "VirtualMachine",
+      "tool": "get_resource_properties",
+      "rows": 25,
+      "pages": 3,
+      "complete_reconstruction": true,
+      "last_page_truncated": true
+    },
+    {
+      "sample": "VirtualMachine",
+      "tool": "get_resource_relationships",
+      "rows": 2,
+      "pages": 2,
+      "complete_reconstruction": true,
+      "last_page_truncated": true
+    },
+    {
+      "sample": "HostSystem",
+      "identity_name_kind_equal": true,
+      "compact_fields": 13,
+      "raw_body_fields": 10
+    },
+    {
+      "sample": "HostSystem",
+      "tool": "get_resource_properties",
+      "rows": 8,
+      "pages": 1,
+      "complete_reconstruction": true,
+      "last_page_truncated": false
+    },
+    {
+      "sample": "HostSystem",
+      "tool": "get_resource_relationships",
+      "rows": 2,
+      "pages": 2,
+      "complete_reconstruction": true,
+      "last_page_truncated": true
+    },
+    {
+      "sample": "ClusterComputeResource",
+      "identity_name_kind_equal": true,
+      "compact_fields": 13,
+      "raw_body_fields": 10
+    },
+    {
+      "sample": "ClusterComputeResource",
+      "tool": "get_resource_properties",
+      "rows": 8,
+      "pages": 1,
+      "complete_reconstruction": true,
+      "last_page_truncated": false
+    },
+    {
+      "sample": "ClusterComputeResource",
+      "tool": "get_resource_relationships",
+      "rows": 1,
+      "pages": 1,
+      "complete_reconstruction": true,
+      "last_page_truncated": false
+    }
+  ],
+  "server_version": "2.5.0",
+  "result": "PASS",
+  "ended_at": "2026-12-16T05:49:18.164134+00:00"
+}
