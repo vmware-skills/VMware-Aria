@@ -766,3 +766,31 @@ from vmware_aria import cli_api  # noqa: E402,F401
 # Maintenance and alert notes/recommendations register onto the apps above from
 # cli_workflow.py (keeps this file under its size limit). Must stay last.
 from vmware_aria import cli_workflow  # noqa: E402,F401
+
+
+fleet_lcm_app = typer.Typer(help="Read explicit Fleet LCM targets (separate from Operations).")
+app.add_typer(fleet_lcm_app, name="fleet-lcm")
+
+
+@fleet_lcm_app.command("list-components")
+@audited(tool="list_fleet_lcm_components")
+def fleet_lcm_list(target: str = typer.Option(..., "--target"), limit: int = 50, offset: int = 0) -> None:
+    """List a bounded page of management-component versions."""
+    from vmware_aria.fleet_lcm import list_components
+    try:
+        typer.echo(json.dumps(list_components(target, limit, offset), ensure_ascii=False))
+    except (OSError, ValueError) as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(1) from None
+
+
+@fleet_lcm_app.command("get-component")
+@audited(tool="get_fleet_lcm_component")
+def fleet_lcm_get(component_id: str, target: str = typer.Option(..., "--target")) -> None:
+    """Read one component from the Fleet target."""
+    from vmware_aria.fleet_lcm import get_component
+    try:
+        typer.echo(json.dumps(get_component(target, component_id), ensure_ascii=False))
+    except (OSError, ValueError) as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(1) from None

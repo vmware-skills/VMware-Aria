@@ -1,3 +1,8 @@
+## Unreleased
+
+- Add explicit Fleet LCM component reads with isolated OpsToken exchange and checked paging; independent review/remote acceptance pending.
+- 新增独立Fleet LCM组件读取、OpsToken交换及分页完整性检查；待独立评审和远程确认。
+
 ## Unreleased — retained alert and host-source scope
 
 Clarify that Aria retained alert pagination does not establish full historical

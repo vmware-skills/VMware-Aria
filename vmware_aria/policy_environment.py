@@ -27,6 +27,10 @@ def _environment_for(target: str | None) -> str:
     so repeated tool calls pay one ``os.stat`` instead of a full YAML parse.
     """
     try:
+        from vmware_aria.fleet_lcm import fleet_targets
+        fleet = fleet_targets().get(target)
+        if fleet is not None:
+            return fleet.environment
         return _cached_config().environment_for(target)
     except Exception:  # noqa: BLE001 — an unreadable config means "undeclared"
         return ""

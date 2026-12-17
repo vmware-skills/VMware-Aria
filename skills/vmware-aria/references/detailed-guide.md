@@ -41,7 +41,7 @@ Container examples build a local version-tagged image and run it with `--pull=ne
 
 ### Overview
 
-`vmware-aria` exposes 46 MCP tools for interacting with Aria Operations through natural language AI agents (Claude Code, Cursor, Goose, etc.):
+`vmware-aria` exposes 48 MCP tools for interacting with Aria Operations through natural language AI agents (Claude Code, Cursor, Goose, etc.):
 
 | Category | Tools | Type |
 |----------|-------|------|
@@ -56,7 +56,7 @@ Container examples build a local version-tagged image and run it with `--pull=ne
 | **Fleet / PromQL** (VCF Ops 9.1) | fleet certificates, password accounts, VCF domains, diagnostic findings, real-time PromQL query | Read-only (5) |
 | **Raw API** | search the API operation index, GET one indexed path — for reads no tool above covers | Read-only (2) |
 
-**Total**: 46 tools — 36 read-only, 10 write
+**Total**: 48 tools — 38 read-only, 10 write
 
 Full agent instructions: [`skills/vmware-aria/SKILL.md`](../../../skills/vmware-aria/SKILL.md).
 
@@ -446,3 +446,5 @@ response; this is selective retrieval, not lossless compression. Response
 bytes are not an exact model-token count.
 
 [Investigation time and source contract](investigation-evidence.md).
+
+Fleet LCM component reads use explicit `fleet_targets` and a separate token exchange; remote acceptance is pending. See [configuration and contract](fleet-lcm.md).

@@ -2,7 +2,7 @@
 
 ## Automation Level Reference
 
-Each operation is classified by autonomy level per the Enterprise Harness Engineering framework. **vmware-aria is heavily L1/L2 (36 read / 10 write)** — primarily a monitoring and analysis skill.
+Each operation is classified by autonomy level per the Enterprise Harness Engineering framework. **vmware-aria is heavily L1/L2 (38 read / 10 write)** — primarily a monitoring and analysis skill.
 
 | Level | Meaning | Agent autonomy | Examples in this skill |
 |:-:|---|---|---|
@@ -208,3 +208,7 @@ Endpoints are checked against the vROps 8.6 and VCF Operations 9.1 API indexes i
 ## Maintenance safety boundary
 
 After a write timeout or gateway error, inspect the target before retrying: the write may already have happened. Automatic transient retries apply only to GET reads; explicit authentication recovery is separate.
+
+## Fleet LCM component reads (candidate)
+
+`list_fleet_lcm_components` / `get_fleet_lcm_component`: explicit independent Fleet target, reported component/node versions, checked native pagination; default50 rows, typical output depends on node count (not yet measured on9.1.2). Remote acceptance pending. [Contract/configuration](fleet-lcm.md).
