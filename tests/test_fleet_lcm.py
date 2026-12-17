@@ -226,3 +226,56 @@ def test_bad_or_secret_config_fails_safely(tmp_path, monkeypatch, text):
         assert "TEST-PRIVATE" not in str(error.value)
     finally:
         f.fleet_targets.cache_clear()
+
+
+@pytest.fixture
+def operations_with_bad_fleet(tmp_path, monkeypatch):
+    from vmware_aria.config import load_config
+    from vmware_aria import policy_environment as pe, policy_roles as pr
+
+    path = tmp_path / "cross-config.yaml"
+    path.write_text(
+        "targets:\n  prod:\n    host: ops.example.com\n    username: user\n    environment: production\ndefault_target: prod\nfleet_targets: [invalid]\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setenv("VMWARE_ARIA_CONFIG", str(path))
+    cfg = load_config(path)
+    monkeypatch.setattr(pe, "_cached_config", lambda: cfg)
+    monkeypatch.setattr(pr, "_connection_config", lambda: cfg)
+    f.fleet_targets.cache_clear()
+    try:
+        yield pe, pr
+    finally:
+        f.fleet_targets.cache_clear()
+
+
+def test_operations_environment_survives_invalid_fleet(operations_with_bad_fleet):
+    pe, _ = operations_with_bad_fleet
+    assert pe._environment_for("prod") == "production"
+    assert pe._environment_for(None) == "production"
+
+
+def test_operations_role_resolution_survives_invalid_fleet(operations_with_bad_fleet):
+    _, pr = operations_with_bad_fleet
+    assert pr._target_name("prod") == "prod"
+    assert pr._target_name(None) == "prod"
+    with pytest.raises(KeyError):
+        pr._target_name("missing-fleet")
+    with pytest.raises(OSError):
+        f.fleet_targets()
+
+
+def test_production_policy_still_denies_with_invalid_fleet(operations_with_bad_fleet, tmp_path, monkeypatch):
+    import importlib
+    from vmware_policy.policy import PolicyEngine, PolicyDenied
+
+    guard_module = importlib.import_module("vmware_policy.guard")
+    path = tmp_path / "rules.yaml"
+    path.write_text(
+        "deny:\n  - name: production-deny\n    operations: [list_resources]\n    environments: [production]\n    reason: production-blocked\n",
+        encoding="utf-8",
+    )
+    engine = PolicyEngine(path)
+    monkeypatch.setattr(guard_module, "get_policy_engine", lambda: engine)
+    with pytest.raises(PolicyDenied, match="production-blocked"):
+        guard_module.guard("aria", "list_resources", target="prod")

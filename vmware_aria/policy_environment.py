@@ -31,6 +31,9 @@ def _environment_for(target: str | None) -> str:
         fleet = fleet_targets().get(target)
         if fleet is not None:
             return fleet.environment
+    except Exception:  # Fleet config failures must not erase an Operations environment.
+        pass
+    try:
         return _cached_config().environment_for(target)
     except Exception:  # noqa: BLE001 — an unreadable config means "undeclared"
         return ""
