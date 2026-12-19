@@ -279,3 +279,45 @@ def test_production_policy_still_denies_with_invalid_fleet(operations_with_bad_f
     monkeypatch.setattr(guard_module, "get_policy_engine", lambda: engine)
     with pytest.raises(PolicyDenied, match="production-blocked"):
         guard_module.guard("aria", "list_resources", target="prod")
+
+
+IDENTITY = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee"
+
+
+def test_uuid_identity_comparison_preserves_reported_case(wire):
+    _, replies = wire
+    replies["/fleet-lcm/v1/components/" + IDENTITY] = {"id": IDENTITY.upper(), "version": "9.1.2"}
+    out = f.get_component("lab-fleet", IDENTITY)
+    assert out["component"]["id"] == IDENTITY.upper()
+
+
+def test_uuid_duplicate_case_is_one_identity(pages, monkeypatch):
+    def duplicate(*args, **kwargs):
+        return {
+            "components": [{"id": IDENTITY}, {"id": IDENTITY.upper()}],
+            "pageMetadata": {"pageNumber": 1, "pageSize": 100, "totalElements": 2, "totalPages": 1},
+        }
+
+    monkeypatch.setattr(f, "_json_request", duplicate)
+    with pytest.raises(ValueError):
+        f.list_components("lab-fleet", limit=2)
+
+
+def test_non_uuid_component_identity_is_not_complete_inventory(pages, monkeypatch):
+    def invalid(*args, **kwargs):
+        return {
+            "components": [{"id": "private-invalid-id"}],
+            "pageMetadata": {"pageNumber": 1, "pageSize": 100, "totalElements": 1, "totalPages": 1},
+        }
+
+    monkeypatch.setattr(f, "_json_request", invalid)
+    with pytest.raises(ValueError) as error:
+        f.list_components("lab-fleet", limit=1)
+    assert "private-invalid-id" not in str(error.value)
+
+
+def test_uuid_identity_comparison_still_rejects_different_component(wire):
+    _, replies = wire
+    replies["/fleet-lcm/v1/components/" + IDENTITY] = {"id": ID, "version": "9.1.2"}
+    with pytest.raises(ValueError):
+        f.get_component("lab-fleet", IDENTITY)

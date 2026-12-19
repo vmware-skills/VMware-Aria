@@ -151,9 +151,18 @@ def _text(value):
     return sanitize(value, 300) if isinstance(value, str) else None
 
 
+def _component_identity(value) -> UUID:
+    """Compare UUID values while keeping the vendor's spelling in the report."""
+    try:
+        return UUID(value)
+    except (ValueError, TypeError, AttributeError):
+        raise ValueError("Fleet component identity is not a UUID; coverage unknown.") from None
+
+
 def _component(row: dict) -> dict:
     if not isinstance(row, dict):
         raise ValueError("Fleet component must be an object; check the service schema.")
+    _component_identity(row.get("id"))
     result = {
         key: _text(row.get(key))
         for key in (
@@ -223,7 +232,7 @@ def list_components(target: str, limit: int = 50, offset: int = 0) -> dict:
                     rows.append(_component(item))
             if page * 100 >= count:
                 break
-    ids = [r["id"] for r in rows]
+    ids = [_component_identity(r["id"]) for r in rows]
     if any(not i for i in ids) or len(ids) != len(set(ids)):
         raise ValueError("Fleet component identities are missing or repeated; coverage unknown.")
     next_offset = offset + len(rows) if offset + len(rows) < total else None
@@ -250,6 +259,6 @@ def get_component(target: str, component_id: str) -> dict:
         raise ValueError("component_id must be a UUID from list_fleet_lcm_components.") from None
     with connection(target) as client:
         row = _component(_json_request(client, "GET", f"/fleet-lcm/v1/components/{component_id}"))
-    if row["id"] != component_id:
+    if _component_identity(row["id"]) != UUID(component_id):
         raise ValueError("Fleet returned a different component identity; check the service response.")
     return {"component": row, "target": target, "source": "GET /fleet-lcm/v1/components/{componentId}"}
