@@ -15,7 +15,7 @@ metadata: {"openclaw":{"requires":{"anyBins":["vmware-aria","uvx"]},"optional":{
 compatibility: >
   vmware-policy auto-installed as Python dependency (provides @vmware_tool decorator and audit logging). All write operations audited to ~/.vmware/audit.db.
   Credentials: Each Aria Operations target requires a per-target password env var in ~/.vmware-aria/.env following the pattern VMWARE_ARIA_<TARGET_NAME_UPPER>_PASSWORD. Passwords are never logged or echoed.
-  Read-heavy: 36 of 46 tools are read-only. Write operations limited to alert acknowledge/cancel, alert notes, alert definition management, report management, and resource maintenance start/end.
+  Read-heavy: 38 of 48 tools are read-only. Write operations limited to alert acknowledge/cancel, alert notes, alert definition management, report management, and resource maintenance start/end.
   No webhooks or guest operations. API calls use the configured Aria endpoint (HTTPS 443); MCP defaults to stdio, with opt-in authenticated HTTPS.
   Transitive dependencies: Only vmware-policy (audit/policy). No post-install scripts or background services.
 ---
@@ -26,7 +26,7 @@ compatibility: >
 
 > **Disclaimer**: This is a community-maintained open-source project and is **not affiliated with, endorsed by, or sponsored by VMware, Inc. or Broadcom Inc.** "VMware" and "Aria" are trademarks of Broadcom. Source code is publicly auditable at [github.com/vmware-skills/VMware-Aria](https://github.com/vmware-skills/VMware-Aria) under the MIT license.
 
-VMware Aria Operations (vRealize Operations 8.x, VCF Operations 9.x) AI-assisted monitoring — 46 MCP tools.
+VMware Aria Operations (vRealize Operations 8.x, VCF Operations 9.x) AI-assisted monitoring — 48 MCP tools.
 
 > **Version first**: `get_aria_health` reports product identity. Fleet/findings need 9.0+; PromQL uses 9.1 VODAP; unavailable on 8.x.
 > **Versions are not a whitelist**: 9.1.1.0 is VCF Operations 9.x. Judge each API response; retain version floors and indexed-path restrictions. [Compatibility evidence](references/setup-guide.md#product-version-versus-feature-evidence).
@@ -47,7 +47,9 @@ VMware Aria Operations (vRealize Operations 8.x, VCF Operations 9.x) AI-assisted
 | **Fleet / PromQL** (VCF Ops 9.1) | fleet certificates, password accounts, VCF domains, diagnostic findings, real-time PromQL query | 5 |
 | **Raw API** | search the API operation index; GET one indexed path (read-only escape hatch) | 2 |
 
-**Total**: 46 tools (36 read-only + 10 write)
+| **Fleet LCM** (candidate) | explicit-target component inventory/detail and version sources | 2 |
+
+**Total**: 48 tools (38 read-only + 10 write)
 
 Uncertain writes: inspect; GET-only retries.
 
@@ -144,7 +146,7 @@ Running vmware-aria with a local or small model? See [`references/agent-guardrai
 
 Every command accepts `--target <name>` (every MCP tool `target`) to pick the Aria Operations instance.
 
-## MCP Tools (46 — 36 read, 10 write)
+## MCP Tools (48 — 38 read, 10 write)
 
 All MCP tools accept an optional `target`. The six destructive writes take `confirm`: without `confirm=true` they return a `blast_radius` and change nothing — show it to the user first.
 
@@ -197,7 +199,10 @@ All MCP tools accept an optional `target`. The six destructive writes take `conf
 | Raw API | `search_api_operations` | Read | Search the shipped 8.6 / 9.1 operation index; marks GET operations |
 | | `get_api_path` | Read | GET one indexed path (`{id}` filled in, query in `params`); sanitized, capped at 30,000 chars (`truncated`) |
 
-**Read/write split**: 36 read-only, 10 write. All write operations are audit-logged to `~/.vmware/audit.db` (via vmware-policy).
+| Fleet LCM | `list_fleet_lcm_components` | Read | Component versions from an explicit Fleet target; paginated |
+| | `get_fleet_lcm_component` | Read | Reported component/node versions by UUID |
+
+**Read/write split**: 38 read-only, 10 write. All write operations are audit-logged to `~/.vmware/audit.db` (via vmware-policy).
 
 ### List results are envelopes — read `truncated` before you summarise
 
@@ -254,3 +259,5 @@ MIT — [github.com/vmware-skills/VMware-Aria](https://github.com/vmware-skills/
 [Contracts](references/mcp-result-contract.md).
 
 Follow the [investigation time/source contract](references/investigation-evidence.md).
+
+Fleet LCM component reads: see [configuration and contract](references/fleet-lcm.md); explicit Fleet target and remote acceptance required.

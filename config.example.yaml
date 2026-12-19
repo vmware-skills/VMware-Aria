@@ -36,3 +36,15 @@ default_target: prod
 # username left behind by a rotation would pair with the new password and fail.
 # 'auth_source' is not overridable: it selects the authentication realm rather
 # than the account, so it does not rotate with the credential.
+
+# Optional independent Fleet service; restart after editing. See
+# skills/vmware-aria/references/fleet-lcm.md for auth/RBAC and remote acceptance.
+# fleet_targets:
+#   fleet-lab:
+#     host: fleet.example.com
+#     operations_host: ops.example.com
+#     username: service-account
+#     verify_ssl: true
+#     operations_verify_ssl: true
+#     environment: lab
+# Password env: VMWARE_ARIA_FLEET_LAB_PASSWORD
