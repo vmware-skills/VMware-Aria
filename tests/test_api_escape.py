@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import shutil
 import subprocess
+import sys
 import zipfile
 from pathlib import Path
 from typing import Any
@@ -173,7 +174,8 @@ def test_index_is_loaded_from_the_package_and_not_empty() -> None:
 @pytest.mark.skipif(shutil.which("uv") is None, reason="uv not installed")
 def test_built_wheel_ships_the_index(tmp_path: Path) -> None:
     subprocess.run(
-        ["uv", "build", "--wheel", "--out-dir", str(tmp_path)],
+        ["uv", "build", "--wheel", "--no-build-isolation", "--offline",
+         "--python", sys.executable, "--out-dir", str(tmp_path)],
         cwd=REPO_ROOT,
         check=True,
         capture_output=True,
