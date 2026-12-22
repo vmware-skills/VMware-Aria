@@ -174,6 +174,9 @@ def list_resources(
         When a collection_status filter matches nothing, ``note`` names the
         statuses the listing contained.
     """
+    if resource_kind == "Cluster":
+        resource_kind = "ClusterComputeResource"
+
     if resource_kind is not None and resource_kind not in _VALID_RESOURCE_KINDS:
         _log.warning("Unknown resource_kind '%s', proceeding anyway", resource_kind)
 

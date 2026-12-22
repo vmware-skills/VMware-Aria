@@ -1,3 +1,8 @@
+## Unreleased
+
+- Accept exact Cluster as an alias for ClusterComputeResource in shared resource listing; preserve custom kinds.
+- 资源列表接受精确Cluster别名并映射官方ClusterComputeResource，其它自定义kind保持透传。
+
 ## Unreleased — retained alert and host-source scope
 
 Clarify that Aria retained alert pagination does not establish full historical
