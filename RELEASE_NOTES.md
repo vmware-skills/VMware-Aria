@@ -6,6 +6,9 @@
 - Add explicit Fleet LCM component reads with isolated OpsToken exchange and checked paging; independent review/remote acceptance pending.
 - 新增独立Fleet LCM组件读取、OpsToken交换及分页完整性检查；待独立评审和远程确认。
 
+- Accept exact Cluster as an alias for ClusterComputeResource in shared resource listing; preserve custom kinds.
+- 资源列表接受精确Cluster别名并映射官方ClusterComputeResource，其它自定义kind保持透传。
+
 ## Unreleased — retained alert and host-source scope
 
 Clarify that Aria retained alert pagination does not establish full historical
