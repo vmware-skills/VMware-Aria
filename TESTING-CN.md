@@ -27,3 +27,5 @@ CI 只验证本地回归。
 英文正本：[TESTING.md](TESTING.md)。
 
 能力评分默认写临时运行目录；设置 `VMWARE_CAPABILITY_OUTPUT=/绝对路径/scores.json` 可保留结果，不再隐式改写已跟踪基线。
+
+wheel 内容回归使用 `make test-setup` 准备的锁定开发依赖 hatchling。构建指定当前测试解释器并使用 `--no-build-isolation --offline`，测试执行期间不下载构建依赖。
