@@ -85,3 +85,5 @@ VCF Operations 9.x（包括 9.1.1.0）是更名后的产品系列；应按各接
 支持 offset 的列表提供 `next_offset`，值为 null 时停止翻页，不要用 `truncated` 循环。失败调用由 Policy 1.26.0 提供 `structuredContent.vmware_error`。保留原有文本、旧标记、成功值与确认机制。详见[契约说明](https://github.com/vmware-skills/VMware-Aria/blob/main/skills/vmware-aria/references/mcp-result-contract-CN.md)。
 
 测试：[本地测试与验收边界](TESTING-CN.md)。
+
+资源列表的CLI/MCP共享解析将精确`Cluster`别名转换为官方`ClusterComputeResource`；其它自定义kind保持原透传行为。

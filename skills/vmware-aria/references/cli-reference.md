@@ -845,3 +845,5 @@ Options:
 | 2 | Usage error (invalid arguments) |
 
 `vmware-aria doctor` exits 0 if all checks pass, 1 if any fail. WARN rows do not fail.
+
+`Cluster` is an exact alias for the official `ClusterComputeResource` kind in shared resource listing (CLI/MCP). Other custom kinds retain the existing pass-through behavior.
