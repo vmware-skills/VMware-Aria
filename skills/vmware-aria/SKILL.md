@@ -26,7 +26,7 @@ compatibility: >
 
 > **Disclaimer**: This is a community-maintained open-source project and is **not affiliated with, endorsed by, or sponsored by VMware, Inc. or Broadcom Inc.** "VMware" and "Aria" are trademarks of Broadcom. Source code is publicly auditable at [github.com/vmware-skills/VMware-Aria](https://github.com/vmware-skills/VMware-Aria) under the MIT license.
 
-VMware Aria Operations (vRealize Operations 8.x, VCF Operations 9.x) AI-assisted monitoring — 46 MCP tools.
+VMware Aria Operations (vRealize Operations 8.x, VCF Operations 9.x) AI-assisted monitoring — 46 [MCP](https://github.com/vmware-skills/marketplace/blob/main/docs/mcp-guide.md) tools.
 
 > **Version first**: `get_aria_health` reports product identity. Fleet/findings need 9.0+; PromQL uses 9.1 VODAP; unavailable on 8.x.
 > **Versions are not a whitelist**: 9.1.1.0 is VCF Operations 9.x. Judge each API response; retain version floors and indexed-path restrictions. [Compatibility evidence](references/setup-guide.md#product-version-versus-feature-evidence).
