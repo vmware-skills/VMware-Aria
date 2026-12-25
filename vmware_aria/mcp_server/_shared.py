@@ -159,7 +159,13 @@ def _target_instructions() -> str:
             if listed
             else "none yet — add one under `targets:` in ~/.vmware-aria/config.yaml"
         )
-    return f"{_BASE_INSTRUCTIONS} Configured targets: {detail}.{_TARGET_RULE}"
+    from vmware_aria.fleet_lcm import fleet_targets
+    try:
+        fleet_aliases = ", ".join(fleet_targets()) or "none"
+    except Exception:
+        fleet_aliases = "configuration unreadable"
+    fleet_info = f" Fleet LCM aliases (separate service): {fleet_aliases}. Use explicit target with list_fleet_lcm_components/get_fleet_lcm_component; restart after Fleet configuration edits."
+    return fleet_info + f"{_BASE_INSTRUCTIONS} Configured targets: {detail}.{_TARGET_RULE}"
 
 
 mcp = FastMCP("vmware-aria", instructions=_target_instructions())

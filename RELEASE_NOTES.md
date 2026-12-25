@@ -1,5 +1,11 @@
 ## Unreleased
 
+- Compare Fleet component UUID values across letter case while retaining reported spelling; reject malformed or semantically duplicate identities.
+- Fleet组件UUID按值跨大小写判等，输出保留源字符串；拒绝无效或重复身份。
+
+- Add explicit Fleet LCM component reads with isolated OpsToken exchange and checked paging; independent review/remote acceptance pending.
+- 新增独立Fleet LCM组件读取、OpsToken交换及分页完整性检查；待独立评审和远程确认。
+
 - Accept exact Cluster as an alias for ClusterComputeResource in shared resource listing; preserve custom kinds.
 - 资源列表接受精确Cluster别名并映射官方ClusterComputeResource，其它自定义kind保持透传。
 
