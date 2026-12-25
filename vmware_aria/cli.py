@@ -773,6 +773,7 @@ app.add_typer(fleet_lcm_app, name="fleet-lcm")
 
 
 @fleet_lcm_app.command("list-components")
+@_friendly_errors
 @audited(tool="list_fleet_lcm_components")
 def fleet_lcm_list(target: str = typer.Option(..., "--target"), limit: int = 50, offset: int = 0) -> None:
     """List a bounded page of management-component versions."""
@@ -785,6 +786,7 @@ def fleet_lcm_list(target: str = typer.Option(..., "--target"), limit: int = 50,
 
 
 @fleet_lcm_app.command("get-component")
+@_friendly_errors
 @audited(tool="get_fleet_lcm_component")
 def fleet_lcm_get(component_id: str, target: str = typer.Option(..., "--target")) -> None:
     """Read one component from the Fleet target."""

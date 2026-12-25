@@ -38,3 +38,5 @@ Offline checks cover exact origins/headers, token omission, 401/403 and redirect
 Remote acceptance: record exact Operations/Fleet builds and account role; use the approved configuration to list a multi-page inventory and read an exact component UUID; compare ids/counts/versions with the source and test page boundaries/empty collection. Verify a role lacking component read is refused, tokens never appear in response/stderr/audit, TLS and issuer errors stop, and JWT expiry behavior is recorded. Preserve failures/unknowns separately. Supply configuration and credentials through the approved host, not PR comments.
 
 Component identities use the UUID value when checking detail responses and duplicate rows; original vendor spelling remains in output. Malformed UUID fields and repeated UUID values (including different letter case) leave coverage unknown.
+
+CLI Policy denial is reported as a friendly error with exit1 and one denied audit row; the connection body is not entered.
