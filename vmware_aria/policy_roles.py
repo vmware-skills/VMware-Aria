@@ -40,6 +40,13 @@ def _connection_config():
 
 def _target_name(target: str | None) -> str:
     """The target the connection layer would use for ``target`` (or the default)."""
+    from vmware_aria.fleet_lcm import fleet_targets
+
+    try:
+        if target and target in fleet_targets():
+            return target
+    except Exception:  # Invalid Fleet config must not disable existing Operations roles.
+        pass
     config = _connection_config()
     name = target or config.default_target or ""
     # Raises KeyError for a name the config does not have. The key is the name:

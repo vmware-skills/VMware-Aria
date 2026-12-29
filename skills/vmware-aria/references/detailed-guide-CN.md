@@ -35,7 +35,7 @@ MCP 默认使用本地 stdio。启用可选 HTTPS 后会打开配置的监听端
 
 ### 概述
 
-`vmware-aria` 提供 46 个 MCP 工具，支持通过自然语言 AI Agent（Claude Code、Cursor、Goose 等）与 Aria Operations 交互：
+`vmware-aria` 提供 48 个 MCP 工具，支持通过自然语言 AI Agent（Claude Code、Cursor、Goose 等）与 Aria Operations 交互：
 
 | 类别 | 工具 | 类型 |
 |------|------|------|
@@ -50,7 +50,7 @@ MCP 默认使用本地 stdio。启用可选 HTTPS 后会打开配置的监听端
 | **Fleet / PromQL**（VCF Ops 9.1） | Fleet 证书、密码账户、VCF 域、诊断发现、实时 PromQL 查询 | 只读 (5) |
 | **原始 API** | 搜索 API 操作索引、GET 一个索引内的路径 —— 用于上面工具都覆盖不到的读取 | 只读 (2) |
 
-**共 46 个工具** — 36 只读、10 写操作
+**共 48 个工具** — 38 只读、10 写操作
 
 完整的 Agent 指令见 [`skills/vmware-aria/SKILL.md`](../../../skills/vmware-aria/SKILL.md).
 
@@ -416,3 +416,5 @@ MIT
 或更多的数据；这是按需检索，不是无损压缩。响应字节数也不等于精确的模型 token 数。
 
 [调查时间与来源契约](investigation-evidence-CN.md).
+
+Fleet LCM组件清单/详情候选：独立fleet_targets和OpsToken交换，远程未验收。见[契约与配置](fleet-lcm-CN.md)。

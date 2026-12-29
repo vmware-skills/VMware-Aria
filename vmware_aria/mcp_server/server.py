@@ -106,6 +106,7 @@ from vmware_aria.mcp_server.tools import (  # noqa: F401  (imported for registra
     capacity,
     catalog,
     fleet,
+    fleet_lcm,
     health,
     maintenance,
     reports,
@@ -484,3 +485,5 @@ if __name__ == "__main__":
 # type, which is how a wrong guess becomes an unfiltered result or a silent
 # zero-row answer instead of an error (real-hardware round, 2026-08-30).
 _DESCRIBED_PARAMS = describe_tool_parameters(mcp._tool_manager._tools)
+
+from vmware_aria.mcp_server.tools.fleet_lcm import list_fleet_lcm_components, get_fleet_lcm_component  # noqa: F401

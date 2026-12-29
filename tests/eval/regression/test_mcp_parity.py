@@ -29,8 +29,8 @@ import pytest
 # end_resource_maintenance, add_alert_note) → 44 total, 34 read, 10 write;
 # + 2 raw-API reads (search_api_operations, get_api_path; HLD §17 D-18)
 # → 46 total, 36 read, 10 write.
-EXPECTED_TOOL_COUNT = 46
-EXPECTED_READ_COUNT = 36
+EXPECTED_TOOL_COUNT = 48
+EXPECTED_READ_COUNT = 38
 EXPECTED_WRITE_COUNT = 10
 
 
